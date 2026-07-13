@@ -1,0 +1,9 @@
+{
+  "name": "ai-online-stylist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend prototype of an AI online stylist with photorealistic avatar try-on renders.",
+  "scripts": {
+    "start": "python3 -m http.server 8012"
+  }
+}

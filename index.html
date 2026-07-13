@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StyleMate AI — онлайн-стилист</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="История подборов">
+        <div class="brand">
+          <span class="brand-mark">SM</span>
+          <div>
+            <p>StyleMate AI</p>
+            <span>примерка образов на себе</span>
+          </div>
+        </div>
+
+        <div class="history-head">
+          <h2>История</h2>
+          <button class="icon-button" id="clearHistory" type="button" title="Очистить историю">×</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">AI-стилист по вашим фото</span>
+            <h1>Образы прямо на вас с ссылками на покупку</h1>
+            <p>
+              Загрузите фронтальное фото в полный рост, добавьте мерки и выберите,
+              сколько луков собрать. Сервис вернет несколько фотореалистичных примерок
+              на вашем аватаре со ссылками на покупку.
+            </p>
+            <div class="hero-stats" aria-label="Возможности сервиса">
+              <span>фронтальный avatar render</span>
+              <span>3–5 вопросов</span>
+              <span>1–5 луков</span>
+              <span>российские магазины</span>
+              <span>история заявок</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <form class="stylist-form" id="stylistForm">
+            <div class="section-title">
+              <span>01</span>
+              <h2>Фото для примерки</h2>
+            </div>
+
+            <div class="photo-guide">
+              <h3>Как сфотографироваться</h3>
+              <ul>
+                <li>Главное фото: спереди в полный рост, голова и обувь должны быть видны.</li>
+                <li>Фото сбоку и со спины можно добавить опционально, если хотите точнее посадку и пропорции.</li>
+                <li>Камера на уровне груди или талии, без наклона сверху вниз.</li>
+                <li>Одинаковый свет, однотонный фон, расстояние 2–3 метра.</li>
+                <li>Одежда по фигуре: футболка/топ и брюки/легинсы без объемных слоев.</li>
+                <li>Волосы лучше собрать, чтобы AI видел плечи, шею, линию спины и посадку.</li>
+                <li>Не используйте селфи в зеркале и крупные портреты: нужен весь силуэт до обуви.</li>
+              </ul>
+            </div>
+
+            <div class="upload-grid">
+              <label class="upload-card">
+                <input id="photoFront" type="file" accept="image/*" />
+                <span>Спереди</span>
+                <img id="previewFront" alt="" />
+                <small>обязательно</small>
+              </label>
+              <label class="upload-card">
+                <input id="photoSide" type="file" accept="image/*" />
+                <span>Сбоку</span>
+                <img id="previewSide" alt="" />
+                <small>опционально</small>
+              </label>
+              <label class="upload-card">
+                <input id="photoBack" type="file" accept="image/*" />
+                <span>Со спины</span>
+                <img id="previewBack" alt="" />
+                <small>опционально</small>
+              </label>
+            </div>
+
+            <div class="section-title">
+              <span>02</span>
+              <h2>Анкета</h2>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Для кого</span>
+                <select id="gender">
+                  <option value="women">Девушка / женщина</option>
+                  <option value="men">Мужчина</option>
+                  <option value="unisex">Универсально</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Бюджет на один образ</span>
+                <select id="budget">
+                  <option value="budget">до 25 000 ₽</option>
+                  <option value="middle" selected>25 000–70 000 ₽</option>
+                  <option value="designer">70 000–180 000 ₽</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Рост, размер, обувь</span>
+                <input id="size" type="text" placeholder="170 см, M, обувь 38" />
+              </label>
+
+              <label class="field">
+                <span>Повод</span>
+                <select id="occasion">
+                  <option>офис и встречи</option>
+                  <option>свидания и вечера</option>
+                  <option>повседневная капсула</option>
+                  <option>отпуск</option>
+                  <option>мероприятие</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Сколько луков собрать</span>
+                <select id="lookCount">
+                  <option value="1">1 лук</option>
+                  <option value="2">2 лука</option>
+                  <option value="3" selected>3 лука</option>
+                  <option value="5">5 луков</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="section-title compact-title">
+              <span>03</span>
+              <h2>Мерки для аватара</h2>
+            </div>
+
+            <div class="measure-grid">
+              <label class="field">
+                <span>Грудь</span>
+                <input id="bust" type="number" inputmode="numeric" placeholder="88" />
+              </label>
+              <label class="field">
+                <span>Талия</span>
+                <input id="waist" type="number" inputmode="numeric" placeholder="66" />
+              </label>
+              <label class="field">
+                <span>Бедра</span>
+                <input id="hips" type="number" inputmode="numeric" placeholder="94" />
+              </label>
+              <label class="field">
+                <span>Плечи</span>
+                <input id="shoulders" type="number" inputmode="numeric" placeholder="39" />
+              </label>
+              <label class="field">
+                <span>Живот</span>
+                <input id="belly" type="number" inputmode="numeric" placeholder="74" />
+              </label>
+            </div>
+            <p class="form-note measure-note">Мерки в сантиметрах помогают собрать похожего full-body аватара и точнее подобрать посадку.</p>
+
+            <label class="field field-wide">
+              <span>Какой эффект нужен от образов?</span>
+              <textarea
+                id="goal"
+                rows="3"
+                placeholder="Например: выглядеть дороже и собраннее, но без строгого костюма; скрыть живот; подчеркнуть рост; добавить женственности"
+              ></textarea>
+            </label>
+
+            <label class="field field-wide">
+              <span>Стиль</span>
+              <div class="chips" role="group" aria-label="Стили">
+                <label><input type="checkbox" name="style" value="минимализм" checked /> минимализм</label>
+                <label><input type="checkbox" name="style" value="smart casual" /> smart casual</label>
+                <label><input type="checkbox" name="style" value="романтика" /> романтика</label>
+                <label><input type="checkbox" name="style" value="streetwear" /> streetwear</label>
+                <label><input type="checkbox" name="style" value="деловой" /> деловой</label>
+                <label><input type="checkbox" name="style" value="дизайнерский акцент" /> дизайнерский акцент</label>
+              </div>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Цвета, которые нравятся</span>
+                <input id="colors" type="text" placeholder="молочный, графит, бордо" />
+              </label>
+
+              <label class="field">
+                <span>Что исключить</span>
+                <input id="avoid" type="text" placeholder="каблуки, мини, синтетика" />
+              </label>
+            </div>
+
+            <div class="section-title">
+              <span>04</span>
+              <h2>Контакт</h2>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Телефон</span>
+                <input id="phone" type="tel" placeholder="+7 999 000-00-00" />
+              </label>
+
+              <label class="field">
+                <span>Telegram</span>
+                <input id="telegram" type="text" placeholder="@username" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit">Получить примерку</button>
+              <button class="ghost-button" id="sampleButton" type="button">Заполнить пример</button>
+            </div>
+            <p class="form-note">
+              В production три фото и мерки уйдут в AI-pipeline: сначала создается похожий аватар, затем на него надеваются вещи и возвращаются прямые товарные ссылки.
+            </p>
+          </form>
+
+          <section class="result-panel" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+              <span>↳</span>
+              <h2>Результат появится здесь</h2>
+              <p>После отправки вы увидите фронтальные примерки луков на аватаре, комплект вещей, ссылки на покупку и заметки стилиста.</p>
+            </div>
+
+            <div class="loading-state hidden" id="loadingState">
+              <div class="loader"></div>
+              <h2>Создаю аватара и примерку</h2>
+              <p>Сверяю фото спереди, мерки, пропорции, стиль, бюджет и собираю вещи в российских магазинах.</p>
+              <div class="skeleton"></div>
+              <div class="skeleton short"></div>
+            </div>
+
+            <div class="error-state hidden" id="errorState">
+              <h2>Нужно чуть больше данных</h2>
+              <p id="errorText">Загрузите три фото и заполните анкету.</p>
+            </div>
+
+            <div class="result-state hidden" id="resultState"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
